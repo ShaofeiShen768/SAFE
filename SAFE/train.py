@@ -2,14 +2,12 @@ import torch
 from torch import optim
 from torch.utils.data import DataLoader
 import torch.nn as nn
-import config
 
-
-def train(model, train_loader, Epoch, learning_rate):
+def train(model, train_loader, Epoch, LR):
     
     model.cuda()
     model.train()
-    optimizer = optim.Adam(model.parameters(), lr = learning_rate, weight_decay=1e-4) 
+    optimizer = optim.Adam(model.parameters(), lr = LR, weight_decay=1e-4) 
     loss_func = nn.CrossEntropyLoss()  
     for epoch in range(Epoch):
         
@@ -18,12 +16,9 @@ def train(model, train_loader, Epoch, learning_rate):
             data = data.cuda() 
             targets = targets.type(torch.LongTensor).cuda()     
             output = model(data)  
-            
             loss = loss_func(output, targets)
             optimizer.zero_grad()           
-            
             loss.backward()    
-            
             optimizer.step() 
                         
         print ('Epoch [{}/{}], Loss: {:.4f}'.format(epoch + 1, Epoch, loss.item()))
@@ -55,14 +50,14 @@ def test(trained_model, test_loader):
     return acc
 
 
-def get_loss(data_by_class, model):
+def get_loss(data_by_class, model, args):
     
     model.train()
     total = 0
     initial_criterion = nn.CrossEntropyLoss(reduction='sum')
-    for k in range(config.CLASS_COUNT):
+    for k in range(args.CLASS_COUNT):
         class_data = data_by_class[k]
-        class_loader = DataLoader(class_data, batch_size=32, shuffle=False, num_workers=3) 
+        class_loader = DataLoader(class_data, batch_size=640, shuffle=False, num_workers=3) 
         for i, (data, y) in enumerate(class_loader):       
             data = data.cuda() 
             y = y.type(torch.LongTensor)  

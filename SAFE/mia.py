@@ -56,8 +56,6 @@ def SVC_fit_predict(shadow_train, shadow_test, target_train, target_test):
         .reshape(n_shadow_train + n_shadow_test, -1)
     )
     
-    # print(X_shadow.shape)
-    
     Y_shadow = np.concatenate([np.ones(n_shadow_train), np.zeros(n_shadow_test)])
     X_shadow_train, X_shadow_test, Y_shadow_train, Y_shadow_test = train_test_split(
         X_shadow, Y_shadow, test_size=0.1
@@ -103,14 +101,12 @@ def SVC_MIA_efficacy(remain_dataset, forget_dataset, test_loader, model):
 
 
         test_len = len(test_loader.dataset)
-        forget_len = len(forget_dataset)
-        retain_len = len(remain_dataset)
 
-        forget_loader = torch.utils.data.DataLoader(forget_dataset, batch_size=32, shuffle=True)
+        forget_loader = torch.utils.data.DataLoader(forget_dataset, batch_size=64, shuffle=True)
         
         shadow_train = torch.utils.data.Subset(remain_dataset, list(range(test_len)))
         shadow_train_loader = torch.utils.data.DataLoader(
-            shadow_train, batch_size=32, shuffle=False
+            shadow_train, batch_size=640, shuffle=False
         )
 
         mia = SVC_MIA(

@@ -3,6 +3,7 @@ import torch.nn.functional as F
 import torch.nn as nn
 
 
+
 class CNN(nn.Module):
     def __init__(self):
         super(CNN, self).__init__()
@@ -35,6 +36,7 @@ class CNN(nn.Module):
         output = self.fc2(embedding)
         return output
     
+
 class BasicBlock(nn.Module):
     expansion = 1
 
@@ -128,15 +130,14 @@ class ResNet(nn.Module):
         return out
 
 
-def ResNet18():
-    return ResNet(BasicBlock, [2, 2, 2, 2])
-
+def ResNet18(num_classes=10):
+    return ResNet(BasicBlock, [2, 2, 2, 2], num_classes)
 
 
 class LR(nn.Module):
     def __init__(self):
         super(LR, self).__init__()
-        self.linear = nn.Linear(512, 2)
+        self.linear = nn.Linear(54, 7)
 
     def forward(self, x):
         x = self.linear(x)

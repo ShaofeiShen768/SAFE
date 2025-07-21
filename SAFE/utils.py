@@ -1,14 +1,10 @@
 import torch
 import random
+import random
 import os
 import numpy as np
-from py3nvml.py3nvml import *
 
-'''
-Random settings
-'''
 def random_setting(seed = 1):
-    # random seed setting
     random.seed(seed)
     os.environ['PYTHONHASHSEED'] = str(seed)
     np.random.seed(seed)

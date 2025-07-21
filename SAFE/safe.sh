@@ -1,0 +1,11 @@
+python main.py \
+    --DATASET CIFAR10 \
+    --CLASS_COUNT 10 \
+    --GAUSSIAN_DIMENSION 2 \
+    --ROUND 20 \
+    --REQUEST 400 \
+    --K 4 \
+    --LOSS_WEIGHT1 1000 \
+    --LOSS_WEIGHT2 1 \
+    --delta 1 \
+    --eposilon 20000 \
