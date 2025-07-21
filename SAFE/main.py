@@ -45,7 +45,7 @@ def main():
         elif args.DATASET == 'Tiny_Imagenet' or args.DATASET == 'CIFAR10':
             init_model = Model.ResNet18(num_classes = args.CLASS_COUNT)
             
-        trained_model = train.train(init_model, loaders['train'], 10, 1e-4) 
+        # trained_model = train.train(init_model, loaders['train'], 10, 1e-4) 
         
         model_savepath = '../original_model/' + args.DATASET + 'seed' + str(0) + 'original' + '.pt'
                 

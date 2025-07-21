@@ -129,7 +129,7 @@ def gaussian_update(mean, cov, z, discard_z):
     
     cov = (torch.mm(z_centered.t(), z_centered) - torch.mm(discard_z_centered.t(), discard_z_centered))/(len(z) - len(discard_z) - 1)
     
-    print(mean.shape, cov.shape)
+    # print(mean.shape, cov.shape)
     
     return mean, cov
 

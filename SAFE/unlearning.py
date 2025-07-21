@@ -111,7 +111,7 @@ def distribution_shift_for_one_round(model, data_by_class, z_by_class, mean_by_c
     return model
 
 
-def unlearning_for_one_round(learning_rate, round, init_grad_model, init_model, update_model, size_remaining, args):
+def unlearning_for_one_round(round, init_grad_model, init_model, update_model, size_remaining, args):
     
     
     
